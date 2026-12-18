@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNTOQUETV</title>
+<meta name="description" content="UNTOQUETV · Transmisión desde el margen. Buenos Aires / MMXXVI / Frecuencia alterada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Rubik+Mono+One&family=Bebas+Neue&family=Permanent+Marker&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#EFEBE2;--papel2:#E2DCCD;--tenue:#8f8a80;--negro:#0E0E0E;--rojo:#E0242F;--rosa:#FF2E88;--amarillo:#F6E31B;--cian:#22C3E6;--cinta:rgba(222,205,160,.82)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--negro);color:var(--papel);font-family:'Special Elite','Courier New',monospace;overflow-x:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:400px 400px}
+.grano{position:relative}
+.grano::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.3;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rasgado{clip-path:polygon(0 4%,4% 0,9% 3%,15% 0,22% 4%,30% 1%,37% 4%,45% 0,52% 3%,60% 1%,68% 4%,76% 0,83% 3%,91% 0,96% 4%,100% 1%,100% 96%,95% 100%,89% 97%,81% 100%,74% 96%,66% 99%,58% 96%,50% 100%,42% 97%,34% 100%,27% 96%,19% 99%,11% 96%,5% 100%,0 97%)}
+.cinta-adh{position:absolute;width:96px;height:28px;background:var(--cinta);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:6}
+
+/* ===== Primera pantalla: solo la tele ===== */
+.portada{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px 40px;overflow:hidden}
+.portada::before{content:"";position:absolute;left:50%;top:56%;width:min(1100px,130vw);aspect-ratio:1.6;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(255,46,136,.16),rgba(255,46,136,.05) 55%,transparent 75%);pointer-events:none}
+.arriba{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:clamp(100px,13vh,124px)}
+.logo{display:inline-flex;flex-wrap:nowrap;gap:2px}
+.logo span{display:inline-block;padding:2px 6px;line-height:1;font-size:clamp(26px,3vw,42px);color:var(--negro);box-shadow:2px 3px 0 rgba(0,0,0,.5)}
+.l1{font-family:'Anton';background:var(--papel);transform:rotate(-4deg)}
+.l2{font-family:'Bebas Neue';background:#fff;transform:rotate(3deg)}
+.l3{font-family:'Rubik Mono One';background:var(--rosa);color:#fff!important;transform:rotate(-2deg);font-size:clamp(20px,2.4vw,34px)!important}
+.l4{font-family:'Special Elite';background:var(--papel2);transform:rotate(5deg)}
+.l5{font-family:'Anton';background:var(--rosa);color:#fff!important;transform:rotate(-3deg)}
+.l6{font-family:'Bebas Neue';background:#fff;transform:rotate(2deg)}
+.l7{font-family:'Rubik Mono One';background:var(--negro);color:var(--papel)!important;transform:rotate(-5deg);font-size:clamp(20px,2.4vw,34px)!important;outline:1px solid var(--papel)}
+.l8{font-family:'Anton';background:var(--rosa);color:#fff!important;transform:rotate(4deg)}
+.linea{font-size:11px;letter-spacing:4px;color:var(--tenue);text-transform:uppercase}
+
+/* Televisor: la pantalla manda */
+.tv-wrap{position:relative;z-index:3;width:min(1180px,100%,calc((100svh - 230px) * 1.6))}
+.antena{position:absolute;left:50%;bottom:100%;width:15%;height:auto;aspect-ratio:220/120;transform:translateX(-50%);margin-bottom:-4px;color:#c9c9c9;z-index:1}
+.tele{position:relative;z-index:2;display:grid;grid-template-columns:1fr 10%;gap:1.4%;padding:1.8%;border-radius:22px;
+  background:
+   linear-gradient(180deg,rgba(255,255,255,.10),transparent 14%,transparent 86%,rgba(0,0,0,.25)),
+   repeating-linear-gradient(88deg,rgba(40,18,6,.0) 0 3px,rgba(40,18,6,.22) 3px 4px,rgba(255,220,180,.05) 4px 7px,rgba(40,18,6,.12) 7px 9px),
+   radial-gradient(ellipse 60% 30% at 30% 40%,rgba(255,200,150,.10),transparent),
+   linear-gradient(160deg,#8a5530,#6a3f22 40%,#4e2d17);
+  box-shadow:0 34px 70px rgba(0,0,0,.8),0 0 0 2px #2a170b,inset 0 2px 0 rgba(255,235,210,.25),inset 0 -6px 14px rgba(0,0,0,.45)}
+.marco{position:relative;padding:1.6%;border-radius:16px;background:linear-gradient(160deg,#efe6d2,#cdbf9f);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 6px rgba(0,0,0,.3),0 0 0 2px #3a2312}
+.screen{position:relative;aspect-ratio:16/9;border-radius:40px/52px;overflow:hidden;background:#000;box-shadow:inset 0 0 70px rgba(0,0,0,.95),0 0 0 4px #0b0b0b}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:3;
+  background:radial-gradient(ellipse at 26% 16%,rgba(255,255,255,.12),transparent 36%),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.5)),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.offline{display:none;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:0;background:#141414;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");animation:ruido .25s steps(3) infinite}
+@keyframes ruido{0%{background-position:0 0}33%{background-position:-40px 20px}66%{background-position:30px -30px}100%{background-position:10px 40px}}
+.offline b{font-family:'Permanent Marker',cursive;font-size:clamp(26px,4vw,52px);color:#fff;transform:rotate(-3deg);text-shadow:3px 3px 0 #000;font-weight:normal}
+.offline-text{font-size:14px;color:#ddd;margin-top:8px;background:#000;padding:2px 10px}
+.horario-text{font-size:14px;color:var(--amarillo);margin-top:6px;background:#000;padding:0 8px}
+/* Panel de metal cepillado */
+.panel{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 0;border-radius:10px;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(90deg,#2c2c2c,#3d3d3d 50%,#2a2a2a);
+  box-shadow:inset 0 0 0 2px #555,inset 0 0 0 3px #1a1a1a,0 0 0 2px #2a170b}
+.dial{position:relative;width:76%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#f4f4f4,#a9a9a9 45%,#5f5f5f 75%),#888;
+  box-shadow:0 4px 8px rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.35);outline:3px dashed #6d6d6d;outline-offset:1px}
+.dial::before{display:none}
+.dial::after{content:"";position:absolute;left:50%;top:8%;width:6%;height:36%;background:#1b1b1b;border-radius:3px;transform:translateX(-50%)}
+.dial.b{width:52%;transform:rotate(130deg)}
+.canal,.led,.placa{color:#bdbdbd}
+.canal{font-family:'Bebas Neue';font-size:clamp(10px,1vw,14px);letter-spacing:2px;text-align:center;line-height:1.1}
+.led{display:flex;align-items:center;gap:6px;font-family:'Bebas Neue';font-size:clamp(10px,1vw,13px);letter-spacing:2px}
+.led i{width:8px;height:8px;border-radius:50%;background:#4a1010;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+body:has(#estado.vivo) .led i{background:var(--rojo);box-shadow:0 0 9px var(--rojo)}
+@keyframes titila{50%{opacity:.35}}
+.parlante{width:74%;height:24%;border-radius:6px;background:radial-gradient(circle,#0c0c0c 1.4px,transparent 1.8px) 0 0/7px 7px,#4a4a4a;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.placa{font-family:'Rubik Mono One';font-size:clamp(7px,.7vw,10px);letter-spacing:1px}
+.patas{position:relative;z-index:1;display:flex;justify-content:space-between;width:76%;margin:-3px auto 0}
+.patas span{width:5%;height:18px;background:linear-gradient(90deg,#3b2210,#6a3f22);border-radius:0 0 5px 5px}
+.tv-wrap .cinta-adh.a{left:-24px;top:16px;transform:rotate(-38deg)}
+/* El estado queda en la lucecita AIRE; el texto sólo para lectores de pantalla */
+.debajo{position:relative;z-index:3;margin-top:14px;text-align:center}
+#estado{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ahora:empty{display:none}
+.ahora{font-size:13px;color:var(--tenue);letter-spacing:2px}
+
+/* ===== Lo demás, sutil ===== */
+/* Sticker pegado en la tele */
+.sticker-tv{position:absolute;left:-1.5%;bottom:3%;z-index:7;display:flex;align-items:center;gap:10px;background:var(--papel);color:var(--negro);padding:10px 16px;box-shadow:3px 5px 0 rgba(0,0,0,.6);transform:rotate(-5deg);animation:flota 5s ease-in-out infinite}
+.sticker-tv strong{font-family:'Anton';font-size:clamp(14px,1.5vw,22px);line-height:1.02;text-transform:uppercase;font-weight:normal}
+.sticker-tv svg{width:clamp(26px,2.6vw,38px);height:clamp(26px,2.6vw,38px);flex:none}
+.sticker-tv .cinta-adh{left:50%;top:-14px;width:64px;height:20px;transform:translateX(-50%) rotate(4deg)}
+@keyframes flota{50%{transform:rotate(-3deg) translateY(-5px)}}
+/* Movimiento de la tele */
+.antena{transform-origin:50% 100%;animation:antena 7s ease-in-out infinite}
+@keyframes antena{0%,100%{transform:translateX(-50%) rotate(0)}30%{transform:translateX(-50%) rotate(3deg)}70%{transform:translateX(-50%) rotate(-2.5deg)}}
+.portada::before{animation:late 4s ease-in-out infinite}
+@keyframes late{50%{opacity:.5}}
+.dial.b{animation:gira 16s linear infinite}
+@keyframes gira{from{transform:rotate(130deg)}to{transform:rotate(490deg)}}
+.marco::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 40px rgba(180,220,255,.10);animation:pulso 3s steps(6) infinite}
+@keyframes pulso{50%{box-shadow:0 0 60px rgba(180,220,255,.18)}}
+.logo span{animation:tiembla 3.6s steps(1) infinite}
+.logo span:nth-child(2n){animation-delay:-1.3s}.logo span:nth-child(3n){animation-delay:-2.4s}
+@keyframes tiembla{0%,88%,100%{translate:0 0}90%{translate:1px -2px}92%{translate:-2px 1px}94%{translate:0 0}}
+.tira{border-top:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a;overflow:hidden;white-space:nowrap;padding:12px 0;color:var(--tenue)}
+.tira-inner{display:inline-block;animation:marquee 60s linear infinite;font-size:13px;letter-spacing:3px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.grilla{max-width:760px;margin:60px auto 0;padding:24px;background:var(--papel);color:var(--negro)}
+.grilla-header{font-family:'Rubik Mono One';font-size:15px;letter-spacing:2px;border-bottom:2px solid var(--negro);padding-bottom:6px;margin-bottom:8px}
+.prog{display:grid;grid-template-columns:70px 5px 1fr;gap:0 12px;padding:10px 0;border-bottom:1px dashed #999}
+.prog-time{font-family:'Bebas Neue';font-size:22px}.prog-line{width:4px}
+.prog-title{font-family:'Anton';font-size:19px;text-transform:uppercase;letter-spacing:1px}
+.prog-desc{font-size:13px;color:#444}.prog-dur{font-size:12px;color:#777}
+.prog.actual{background:linear-gradient(transparent 55%,rgba(246,227,27,.7) 55%)}
+
+.bloque{max-width:1000px;margin:0 auto;padding:130px 24px 0;text-align:center}
+.marca-sec{display:block;font-size:11px;letter-spacing:4px;color:var(--tenue);margin-bottom:30px;text-transform:uppercase}
+
+/* Declaración: tres papeles recortados */
+.declaracion{display:flex;flex-direction:column;align-items:center;gap:12px}
+.declaracion p{padding:8px 20px;font-family:'Anton';text-transform:uppercase;line-height:1.02;color:var(--negro);box-shadow:3px 4px 0 rgba(0,0,0,.6)}
+.declaracion p:nth-child(1){background:var(--papel);font-size:clamp(26px,3.4vw,48px);--r:-1.5deg}
+.declaracion p:nth-child(2){background:#F7F4EC;font-size:clamp(22px,3vw,42px);--r:1deg}
+.declaracion p:nth-child(3){background:var(--rosa);color:#fff;font-size:clamp(36px,5.6vw,84px);--r:-1deg;margin-top:6px}
+
+/* Menos / Más con etiquetas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:70px;text-align:left;align-items:center}
+.menosmas{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:18px 20px}
+.menos{position:relative;font-family:'Anton';text-transform:uppercase;font-size:clamp(22px,2.6vw,36px);color:var(--tenue);white-space:nowrap}
+.menos::after{content:"";position:absolute;left:-4%;top:52%;height:4px;width:108%;background:var(--rosa);border-radius:2px;transform:scaleX(0) rotate(-2deg);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.3,1) .35s}
+.visto .menos::after,.menosmas.visto .menos::after{transform:scaleX(1) rotate(-2deg)}
+.menosmas .menos:nth-of-type(3)::after{transition-delay:.9s}
+.etiqueta{font-family:'Anton';text-transform:uppercase;font-size:clamp(26px,3.2vw,46px);line-height:1;padding:5px 14px;color:var(--negro);background:var(--amarillo);box-shadow:2px 3px 0 rgba(0,0,0,.5);white-space:nowrap;--r:-2deg}
+.etiqueta.rosa{background:var(--rosa);color:#fff;--r:2deg}
+.error h2{font-family:'Special Elite';font-weight:normal;font-size:clamp(22px,2.4vw,32px);line-height:1.2;text-transform:uppercase;margin-top:34px}
+.error h2 em{font-style:normal;color:var(--rosa);display:inline-block;animation:parpadeo 5s steps(1) infinite}
+@keyframes parpadeo{0%,86%,100%{opacity:1;transform:none}88%{opacity:.2;transform:translateX(2px)}90%{opacity:1}92%{opacity:.4;transform:translateX(-2px) skewX(-10deg)}94%{opacity:1;transform:none}}
+.error p{margin-top:10px;font-size:15px;color:var(--tenue)}
+
+/* Perder: se va deshaciendo, y respira */
+.perder p{font-family:'Anton';text-transform:uppercase;font-size:clamp(24px,3vw,42px);line-height:1.2;white-space:nowrap}
+.perder p:nth-child(2){opacity:.75;letter-spacing:2px;animation:derrite 6s ease-in-out infinite}
+.perder p:nth-child(3){opacity:.5;letter-spacing:6px;filter:blur(1.2px);transform:skewX(-8deg);animation:derrite2 6s ease-in-out infinite}
+@keyframes derrite{50%{letter-spacing:4px;transform:translateX(4px)}}
+@keyframes derrite2{50%{letter-spacing:9px;filter:blur(2.6px);transform:skewX(-14deg) translateX(-6px)}}
+
+/* Volá / Flasheá / Dudá: tres stickers */
+.imperativos{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px 26px}
+.imperativos span{font-family:'Anton';text-transform:uppercase;font-size:clamp(40px,6.4vw,96px);line-height:1;padding:10px 24px;color:var(--negro);box-shadow:4px 6px 0 rgba(0,0,0,.6)}
+.imperativos span:nth-child(1){background:var(--cian);--r:-4deg}
+.imperativos span:nth-child(2){background:var(--rosa);--r:3deg}
+.imperativos span:nth-child(3){background:var(--papel);--r:-1.5deg}
+.imperativos span:hover{animation:sacudon .4s steps(2) 2}
+@keyframes sacudon{50%{transform:rotate(calc(var(--r) * -2)) scale(1.04)}}
+
+/* ===== Movimiento: las piezas se pegan al entrar en pantalla ===== */
+.pega{transform:rotate(var(--r,0deg))}
+.js .pega{opacity:0;transform:translateY(40px) rotate(calc(var(--r,0deg) * 4)) scale(1.08)}
+.js .pega.visto{opacity:1;transform:rotate(var(--r,0deg));transition:opacity .35s ease,transform .55s cubic-bezier(.2,1.6,.4,1)}
+.js .sube{opacity:0;transform:translateY(30px)}
+.js .sube.visto{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+.js .interferencia i{opacity:0;transform:translateY(-40px) rotate(12deg)}
+.js .interferencia.visto i{opacity:1;transform:var(--t,none);transition:opacity .2s ease var(--d,0s),transform .45s cubic-bezier(.2,1.6,.4,1) var(--d,0s)}
+.principios{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.principio{position:relative;background:var(--papel);color:var(--negro);padding:26px 14px 20px;text-align:center}
+.principio:nth-child(odd){--r:-1.2deg}.principio:nth-child(even){--r:1deg;background:var(--papel2)}
+.principio-key{font-family:'Anton';font-size:clamp(22px,2.4vw,32px);line-height:1;text-transform:uppercase}
+.principio-val{font-size:13px;margin-top:10px;line-height:1.5}
+
+.cierre{padding-bottom:110px}
+.nosomos p{font-family:'Anton';text-transform:uppercase;font-size:clamp(22px,3vw,40px);line-height:1.2;color:var(--tenue)}
+.nosomos s{text-decoration-color:var(--rosa);text-decoration-thickness:3px}
+.interferencia{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 3px}
+.interferencia .palabra{display:flex;gap:3px;margin:0 12px}
+.interferencia i{font-style:normal;display:inline-block;font-family:'Anton';font-size:clamp(34px,6vw,90px);line-height:1;padding:3px 7px;background:var(--papel);color:#111;text-shadow:-2px 0 rgba(255,46,136,.8),2px 0 rgba(34,195,230,.8);transform:var(--t,none)}
+.interferencia i:nth-child(3n){background:#111;color:var(--papel);outline:1px solid #333;--t:rotate(-3deg)}
+.interferencia i:nth-child(4n+1){--t:rotate(3deg)}
+.interferencia i:nth-child(7n){background:var(--rosa);color:#fff}
+.interferencia.glitch{animation:glitch 5s infinite steps(1)}
+@keyframes glitch{0%,92%,100%{transform:none;clip-path:none}93%{transform:translate(-6px,2px) skewX(-8deg);clip-path:inset(10% 0 55% 0)}95%{transform:translate(5px,-2px);clip-path:inset(50% 0 10% 0)}97%{transform:none;clip-path:none}}
+.abri{text-decoration:none;display:inline-block;margin-top:40px;font-size:14px;letter-spacing:3px;color:var(--tenue);text-transform:uppercase}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #2a2a2a;padding:16px 24px;font-size:12px;letter-spacing:2px;color:var(--tenue)}
+footer b{font-family:'Rubik Mono One';font-weight:normal;color:var(--papel)}
+
+/* ===== Profundidad: pared, luz de la tele y capas ===== */
+body{background-color:#0b0b0b}
+.pared{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#0d0d0c url(img/pared.jpg) center/cover no-repeat}
+.pared::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 65% at 50% 50%,transparent 30%,rgba(0,0,0,.55) 100%)}
+.pared::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--velo,0);transition:opacity .2s linear}
+.portada{background:none}
+.portada::before{display:none}
+.luz{position:absolute;left:50%;top:58%;width:min(1500px,170vw);aspect-ratio:1.5;transform:translate(-50%,-50%);pointer-events:none;z-index:1;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(130,200,255,.30),rgba(110,170,255,.12) 45%,rgba(255,46,136,.04) 70%,transparent);animation:crt 5s steps(10) infinite}
+@keyframes crt{0%,100%{opacity:1}12%{opacity:.78}14%{opacity:1}47%{opacity:.88}63%{opacity:.7}65%{opacity:.95}}
+.tele{box-shadow:0 50px 90px rgba(0,0,0,.92),18px 30px 40px rgba(0,0,0,.55),0 0 0 2px #2a170b,inset 0 2px 0 rgba(255,235,210,.25),inset 0 -6px 14px rgba(0,0,0,.45),0 -10px 60px rgba(130,200,255,.10)}
+.arriba{filter:drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+/* recortes: papel sobre negro, el negro desaparece con "screen" */
+.recorte{position:absolute;display:block;pointer-events:none;background:center/contain no-repeat;mix-blend-mode:screen;will-change:translate}
+.recorte.cerca{z-index:8;filter:blur(var(--b,5px)) brightness(.95)}
+.recorte.lejos{z-index:0;filter:blur(var(--b,.6px)) brightness(.8) saturate(.9)}
+.r-hueso{background-image:url(img/p-hueso.jpg);aspect-ratio:420/295}
+.r-rosa{background-image:url(img/p-rosa.jpg);aspect-ratio:455/215}
+.r-amarillo{background-image:url(img/p-amarillo.jpg);aspect-ratio:360/280}
+.r-cian{background-image:url(img/p-cian.jpg);aspect-ratio:270/310}
+.r-collage{background-image:url(img/p-collage.jpg);aspect-ratio:350/410}
+.r-diario{background-image:url(img/p-diario.jpg);aspect-ratio:305/395}
+.r-cinta{background-image:url(img/p-cinta.jpg);aspect-ratio:330/157}
+.r-cruz{background-image:url(img/p-cruz.jpg);aspect-ratio:275/195}
+.portada .r-collage{left:-70px;bottom:-90px;width:min(360px,30vw);rotate:16deg;--b:5px}
+.portada .r-hueso{right:-110px;top:-60px;width:min(400px,32vw);rotate:-14deg;--b:7px}
+.portada .r-cinta{right:9%;bottom:-34px;width:min(230px,20vw);rotate:28deg;--b:3px}
+.portada .r-rosa{left:-170px;top:20%;width:min(320px,26vw);rotate:72deg;--b:8px}
+.cables{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;filter:blur(2.5px);transform-origin:50% 0;animation:cuelga 9s ease-in-out infinite}
+@keyframes cuelga{50%{transform:rotate(.4deg) translateY(4px)}}
+.capas{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bloque{position:relative;max-width:none}
+.bloque>*:not(.capas){position:relative;z-index:1;max-width:952px;margin-left:auto;margin-right:auto}
+.bloque .r-amarillo{right:-100px;top:6%;width:min(260px,22vw);rotate:12deg}
+.bloque .r-diario{left:-110px;top:30%;width:min(260px,22vw);rotate:-9deg}
+.bloque .r-cian{right:-90px;top:40%;width:min(200px,17vw);rotate:22deg}
+.bloque .r-cruz{left:3%;top:12%;width:min(170px,14vw);rotate:-6deg}
+.bloque .r-collage{right:-100px;top:10%;width:min(230px,19vw);rotate:-11deg}
+.bloque .r-hueso{left:-120px;bottom:8%;width:min(280px,23vw);rotate:8deg}
+.tira{position:relative;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+footer{background:rgba(0,0,0,.8)}
+/* sombras con más peso en los papeles */
+.declaracion p,.etiqueta,.imperativos span{box-shadow:2px 3px 0 rgba(0,0,0,.55),0 18px 30px rgba(0,0,0,.6)!important}
+.principios{filter:drop-shadow(0 16px 18px rgba(0,0,0,.6))}
+
+/* ===== Diseño Nano Banana: papel arrugado real, cinta y pared viva ===== */
+.papel-hueso,.declaracion p:nth-child(1),.declaracion p:nth-child(2),.imperativos span:nth-child(3),.principio,.nosomos p{background:#e9e2d2 url(img/t-hueso.jpg) center/cover!important;color:#111!important}
+.declaracion p:nth-child(3),.etiqueta.rosa,.imperativos span:nth-child(2){background:#ff2e88 url(img/t-rosa.jpg) center/cover!important;color:#fff!important;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.etiqueta,.etiqueta:not(.rosa){background:#f6e31b url(img/t-amarillo.jpg) center/cover;color:#111}
+.imperativos span:nth-child(1){background:#22c3e6 url(img/t-cian.jpg) center/cover!important;color:#111!important}
+.principio:nth-child(even){background-position:30% 70%!important}
+.declaracion p:nth-child(2){background-position:70% 30%!important}
+/* cinta arriba de cada papel */
+.declaracion p:not(.rasgado)::before,.etiqueta::before,.imperativos span::before,.principio::before,.nosomos p::before{content:"";position:absolute;left:-16px;top:-7px;width:60px;height:20px;background:var(--cinta);box-shadow:0 1px 2px rgba(0,0,0,.3);transform:rotate(-36deg);z-index:2;pointer-events:none}
+.imperativos span:nth-child(2)::before{left:auto;right:-16px;transform:rotate(36deg)}
+.principio:nth-child(even)::before{left:auto;right:-16px;transform:rotate(36deg)}
+.declaracion p,.etiqueta,.imperativos span,.principio,.nosomos p{position:relative}
+/* "No somos": tiras de papel tachadas */
+.nosomos{display:flex;flex-direction:column;align-items:center;gap:12px}
+.nosomos p{display:inline-block;padding:2px 16px;box-shadow:2px 3px 0 rgba(0,0,0,.5),0 14px 24px rgba(0,0,0,.55)}
+.nosomos p:nth-child(1){--r:-1deg}.nosomos p:nth-child(2){--r:1.2deg}.nosomos p:nth-child(3){--r:-.6deg}
+.nosomos s{text-decoration-thickness:4px}
+.nosomos p:nth-child(2)::before,.declaracion p:nth-child(2)::before,.etiqueta.rosa::before{left:auto;right:-16px;transform:rotate(36deg)}
+.interferencia i:nth-child(5n+2){background:var(--rosa);color:#fff}
+/* La tele: cinta en las esquinas y brillo celeste en el vidrio */
+.tv-wrap .cinta-adh.b{right:-22px;top:14px;transform:rotate(36deg)}
+.tv-wrap .cinta-adh.c{right:-18px;bottom:34px;transform:rotate(-34deg)}
+.screen{box-shadow:inset 0 0 70px rgba(0,0,0,.95),inset 0 0 26px rgba(120,210,255,.18),0 0 0 4px #0b0b0b,0 0 40px rgba(120,200,255,.16)}
+/* Pared más presente y logo más grande */
+.logo span{font-size:clamp(34px,4.2vw,60px)}
+.logo .l3,.logo .l7{font-size:clamp(26px,3.3vw,48px)!important}
+.arriba{margin-bottom:clamp(90px,12vh,118px)}
+.tv-wrap{width:min(1100px,100%,calc((100svh - 270px) * 1.6))}
+.flecha{display:block;margin-top:14px;font-size:11px;letter-spacing:4px;color:var(--papel);text-transform:uppercase;opacity:.8;animation:baja 2.4s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(5px);opacity:.5}}
+/* Pie: tira de papel rasgado */
+footer{background:#e9e2d2 url(img/t-hueso.jpg) center/cover;color:#222;border:0;padding:26px 24px 16px;margin-top:10px;
+  clip-path:polygon(0 18%,4% 6%,9% 16%,15% 4%,22% 14%,30% 2%,37% 12%,45% 3%,52% 15%,60% 5%,68% 13%,76% 2%,83% 14%,91% 4%,96% 12%,100% 6%,100% 100%,0 100%)}
+footer b{color:#111}
+
+@media(max-width:980px){
+  .tv-wrap .cinta-adh.a{left:-4px}
+  .tv-wrap .cinta-adh.b{right:-4px}
+  .tv-wrap .cinta-adh.c{right:-4px}
+}
+@media(max-width:900px){
+  .dos{grid-template-columns:minmax(0,1fr);gap:50px;text-align:center}
+  .menosmas{justify-content:center}
+  .principios{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .portada{padding:24px 12px 60px}
+  .arriba{margin-bottom:82px}
+  .logo{gap:2px}
+  .logo span{padding:2px 4px;font-size:8vw!important;box-shadow:1px 2px 0 rgba(0,0,0,.45)}
+  .logo .l3,.logo .l7{font-size:6.6vw!important}
+  .linea{font-size:9px;letter-spacing:2px}
+  .tv-wrap{width:100%}
+  .tele{grid-template-columns:minmax(0,1fr);border-radius:16px;padding:8px;gap:8px}
+  .antena{width:34%}
+  .marco{border-radius:14px}
+  .screen{border-radius:18px/22px}
+  .marco{padding:6px}
+  .panel{flex-direction:row;justify-content:space-around;padding:6px 10px}
+  .dial{width:30px}.dial.b{width:22px}
+  .parlante{width:60px;height:18px}
+  .canal br{display:none}
+  .tv-wrap .cinta-adh{width:70px;height:22px}
+  .tv-wrap .cinta-adh.a{left:2px;top:6px}
+  .patas span{height:12px}
+  .bloque{padding:80px 16px 0}
+  .interferencia .palabra{margin:0 4px;gap:1px}
+  .interferencia i{padding:2px 3px;font-size:7.2vw}
+  footer{justify-content:center;text-align:center;font-size:10px}
+  .menosmas{grid-template-columns:auto;justify-items:center;gap:8px}
+  .perder p{font-size:6.6vw}
+  .etiqueta{margin-bottom:12px}
+  .sticker-tv{left:6px;bottom:-22px;padding:7px 10px;gap:7px}
+  .sticker-tv strong{font-size:13px}
+  .bloque{padding-top:100px}
+}
+@media(max-width:700px){
+  .pared{background:#0d0d0c url(img/pared.jpg) 0 0/auto 52% no-repeat}
+  .pared::before{background:url(img/pared.jpg) 100% 100%/auto 52% no-repeat;-webkit-mask:linear-gradient(transparent 44%,#000 56%);mask:linear-gradient(transparent 44%,#000 56%)}
+  .pared::after{z-index:1}
+  .portada .r-collage{width:34vw;left:-40px;bottom:-50px}
+  .portada .r-hueso{width:40vw;right:-60px;top:-30px}
+  .portada .r-cinta{width:28vw;bottom:-20px}
+  .portada .r-rosa{display:none}
+  .bloque .recorte{width:30vw;opacity:.75}
+  .bloque .r-cian,.bloque .r-cruz{display:none}
+}
+
+@media(max-width:600px){
+  .tv-wrap .cinta-adh.b{right:2px;top:6px}
+  .tv-wrap .cinta-adh.c{right:2px;bottom:60px}
+  .nosomos p{font-size:5.6vw}
+  .logo span{font-size:9vw!important}
+  .logo .l3,.logo .l7{font-size:7.4vw!important}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.js .pega,.js .sube{opacity:1!important;transform:rotate(var(--r,0deg))!important;transition:none!important}.js .interferencia i{opacity:1!important;transform:var(--t,none)!important;transition:none!important}.menos::after{transform:scaleX(1) rotate(-2deg)!important;transition:none!important}}
+/* ===================== DISEÑO FINAL (Nano Banana) ===================== */
+:root{--mono:'Courier Prime','Special Elite',monospace}
+/* texturas */
+.papel.hueso,.c-duda,.tirita,.nota,.principio,.nosomos p,.interferencia i{background:#ece5d4 url(img/t-hueso.jpg) center/cover}
+.papel.rosa,.tirita.grande,.interferencia i.ro{background:#ff2e88 url(img/t-rosa.jpg) center/cover}
+.papel.amarillo{background:#f6e31b url(img/t-amarillo.jpg) center/cover}
+.papel.cian{background:#22c3e6 url(img/t-cian.jpg) center/cover}
+/* bordes rasgados finos */
+.papel,.tirita,.nota,.principio,.nosomos p{clip-path:polygon(0 3%,3% 0,8% 2%,14% 0,21% 3%,29% 1%,36% 3%,44% 0,51% 2%,59% 0,66% 3%,74% 1%,81% 3%,88% 0,94% 2%,100% 0,99% 50%,100% 97%,95% 100%,88% 98%,81% 100%,73% 97%,65% 100%,57% 98%,49% 100%,41% 97%,33% 100%,25% 98%,17% 100%,9% 97%,3% 100%,0 97%,1% 50%)}
+/* cinta real (textura) */
+.cinta-real,.nota.cinta::before,.principio::before,.tirita::before,.c-menos::before,.nosomos p::before,.ticket::before{content:"";position:absolute;width:86px;height:26px;background:url(img/t-cinta.jpg) center/cover;opacity:.93;box-shadow:0 1px 3px rgba(0,0,0,.35);z-index:3;pointer-events:none}
+/* texto gastado de imprenta */
+.gastado{display:inline-block;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 0 4.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 0 0 4.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* ---------- Portada ---------- */
+.logo{gap:0}
+.logo span{font-family:'Anton'!important;font-size:clamp(46px,5.6vw,84px)!important;padding:4px 7px 2px;color:#141414!important;background:#ece5d4 url(img/t-hueso.jpg) center/cover;box-shadow:2px 4px 0 rgba(0,0,0,.45),0 12px 22px rgba(0,0,0,.5);outline:0!important;margin:0 -1px}
+.logo .l1:first-child,.logo .l5{background:#ff2e88 url(img/t-rosa.jpg) center/cover}
+.logo .l1:first-child{color:#f5efe2!important}
+.logo .l7,.logo .l8{background:#f6e31b url(img/t-amarillo.jpg) center/cover;color:#141414!important}
+.logo .l2{background-position:20% 80%}.logo .l4{background-position:70% 20%}.logo .l6{background-position:40% 60%}
+.linea{font-family:'Bebas Neue';font-size:clamp(15px,1.5vw,22px);letter-spacing:2px;color:#f1ece1;text-shadow:0 2px 6px #000}
+.arriba{margin-bottom:clamp(70px,10vh,104px)}
+.tv-wrap{width:min(940px,100%,calc((100svh - 300px) * 1.62))}
+.tv-wrap .cinta-adh{width:120px;height:34px;background:url(img/t-cinta.jpg) center/cover;opacity:.95;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.tv-wrap .cinta-adh.d{left:-22px;bottom:40px;transform:rotate(38deg)}
+.screen{box-shadow:inset 0 0 70px rgba(0,0,0,.9),inset 0 0 40px rgba(110,200,255,.25),0 0 0 4px #0b0b0b,0 0 60px rgba(110,200,255,.22)!important}
+.sticker-tv{background:#ece5d4 url(img/t-hueso.jpg) center/cover;padding:12px 22px 12px 16px;border:1px dashed rgba(0,0,0,.35);outline:6px solid transparent;
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 9px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.sticker-tv svg{width:40px;height:40px}
+.sticker-tv .cinta-adh{display:none}
+.flecha{font-family:var(--mono);font-weight:700;font-size:clamp(13px,1.2vw,17px);letter-spacing:2px;color:#f1ece1;text-decoration:none;opacity:1}
+.flecha::after{content:"";display:block;width:14px;height:14px;margin:6px auto 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+
+/* ---------- Muro (secciones) ---------- */
+.muro{position:relative;padding:120px 24px 0}
+.muro>*:not(.capas){position:relative;z-index:1}
+.decl{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:110px}
+.tirita{position:relative;font-family:'Anton';text-transform:uppercase;color:#141414;font-size:clamp(24px,3vw,42px);line-height:1.05;padding:8px 22px;--r:-1.2deg;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+.tirita.grande{color:#fff;font-size:clamp(34px,5.4vw,80px);--r:1deg}
+.tirita::before{left:-26px;top:2px;transform:rotate(-34deg)}
+.tirita.grande::before{left:auto;right:-26px;transform:rotate(34deg)}
+
+.collage{position:relative;max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+.collage>*{position:relative;filter:drop-shadow(0 14px 16px rgba(0,0,0,.6))}
+.papel{display:inline-block;font-family:'Anton';text-transform:uppercase;line-height:.95;color:#141414;padding:10px 22px 8px}
+.c-permiso{grid-column:1/8;grid-row:1;justify-self:start;margin-left:7%;font-size:clamp(28px,3.4vw,50px);--r:-2deg;z-index:4}
+.c-menos{grid-column:2/9;grid-row:2;justify-self:start;margin:-10px 0 0 8%;display:grid;gap:2px;padding:14px 26px;font-family:'Anton';text-transform:uppercase;font-size:clamp(34px,4.6vw,68px);line-height:1;color:#141414;--r:-1deg;z-index:3}
+.c-menos .fondo{position:absolute;top:0;bottom:0;z-index:-1}
+.c-menos .fondo.rosa{left:0;width:38%;background:#ff2e88 url(img/t-rosa.jpg) center/cover;clip-path:polygon(0 4%,92% 0,100% 100%,3% 96%)}
+.c-menos .fondo.hueso{left:33%;right:0;top:-6%;bottom:-4%;background:#ece5d4 url(img/t-hueso.jpg) center/cover;clip-path:polygon(2% 2%,100% 0,98% 100%,0 97%)}
+.c-menos .ln{display:flex;gap:.32em;white-space:nowrap}.c-menos .a{min-width:3.3em}
+.c-menos u{text-decoration-thickness:3px;text-underline-offset:6px}
+.c-menos::before{right:-30px;top:-6px;transform:rotate(30deg)}
+.x{position:absolute;font-family:'Permanent Marker';font-weight:normal;color:#141414;font-size:.7em;line-height:1;clip-path:inset(0 100% 0 0);transition:clip-path .5s ease .5s}
+.x1{left:-.25em;bottom:.1em}.x2{right:-.55em;bottom:.35em;transition-delay:.9s}
+.visto .x,.c-menos.visto .x{clip-path:inset(0 0 0 0)}
+.nota{position:relative;display:block;font-family:var(--mono);font-weight:700;text-transform:uppercase;color:#1a1a1a;font-size:clamp(12px,1.15vw,16px);line-height:1.3;padding:16px 18px 14px;text-align:center}
+.nota em{font-style:normal;color:#d81b72;display:inline-block;animation:parpadeo 5s steps(1) infinite}
+.nota.cinta::before{left:50%;top:-8px;transform:translateX(-50%) rotate(-3deg);width:70px;height:22px}
+.nota.chinche::after{content:"";position:absolute;left:12px;top:10px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#777 55%,#333);box-shadow:2px 3px 3px rgba(0,0,0,.5);z-index:3}
+.n-scroll{grid-column:9/11;grid-row:2;justify-self:start;align-self:start;margin-top:30px;--r:2deg}
+.c-vola{grid-column:3/10;grid-row:3;justify-self:center;display:flex;gap:14px;margin-top:-6px;z-index:5}
+.c-vola .papel{font-size:clamp(46px,7.4vw,112px);padding:10px 22px 4px}
+.c-vola .papel.cian{transform:rotate(-1.5deg)}.c-vola .papel.rosa{transform:rotate(1.2deg) translateY(4px)}
+.n-cultura{grid-column:10/12;grid-row:3;justify-self:start;margin-left:-6px;text-transform:none;font-weight:400;font-size:clamp(12px,1.1vw,16px);--r:3deg;z-index:6}
+.n-error{grid-column:1/4;grid-row:4;justify-self:end;margin-right:-22px;--r:-3deg;z-index:6}
+.c-duda{grid-column:4/10;grid-row:4;justify-self:center;margin-top:-12px;font-size:clamp(48px,7.8vw,118px);padding:14px 28px 8px;--r:-.6deg;z-index:4}
+.n-perder{grid-column:10/13;grid-row:4;justify-self:start;margin-left:-16px;--r:2deg;z-index:6}
+.n-perder p{white-space:nowrap}
+.n-perder p:nth-child(2){animation:derrite 6s ease-in-out infinite}
+.n-perder p:nth-child(3){filter:blur(.6px);animation:derrite2 6s ease-in-out infinite}
+.manifiesto{grid-column:1/-1;grid-row:5;margin-top:90px;filter:none}
+.etiq-man{width:max-content;margin:0 auto -14px;padding:8px 18px 8px 30px;font-size:13px;letter-spacing:2px;--r:-2deg;z-index:2}
+.principios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.6))}
+.principio{position:relative;padding:28px 14px 20px;color:#141414;text-align:center}
+.principio:nth-child(1){--r:-2deg;background-position:10% 20%}.principio:nth-child(2){--r:1.5deg;background-position:80% 40%}
+.principio:nth-child(3){--r:-1deg;background-position:30% 90%}.principio:nth-child(4){--r:2.4deg;background-position:60% 10%}
+.principio::before{left:50%;top:-6px;transform:translateX(-50%) rotate(-4deg);width:74px;height:22px}
+.principio-key{font-family:'Anton';font-size:clamp(24px,2.6vw,38px)}
+.principio-val{font-family:var(--mono);font-size:clamp(12px,1.05vw,15px)}
+
+/* ---------- Cierre ---------- */
+.cierre{padding-bottom:110px;text-align:center}
+.nosomos{display:flex;flex-direction:column;align-items:center;gap:10px}
+.nosomos p{position:relative;display:inline-block;font-family:'Anton';text-transform:uppercase;color:#141414!important;font-size:clamp(24px,3.4vw,50px);line-height:1.1;padding:6px 26px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.55));box-shadow:none!important}
+.nosomos p:nth-child(1){--r:-1deg}.nosomos p:nth-child(2){--r:.8deg}.nosomos p:nth-child(3){--r:-.5deg}
+.nosomos p::before{left:-28px;top:4px;transform:rotate(-32deg)}
+.nosomos p:nth-child(2)::before{left:auto;right:-28px;transform:rotate(32deg)}
+.nosomos s{text-decoration:none;position:relative}
+.nosomos s::after{content:"";position:absolute;left:-3%;right:-3%;top:52%;height:.12em;background:#ff2e88;border-radius:3px;transform:scaleX(0) rotate(-1deg);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.3,1) .45s}
+.nosomos p.visto s::after{transform:scaleX(1) rotate(-1deg)}
+.interferencia{margin-top:56px;gap:6px 0}
+.interferencia .palabra{gap:4px;margin:0 22px}
+.interferencia i{font-size:clamp(40px,7.6vw,118px)!important;color:#141414!important;text-shadow:none!important;outline:0!important;padding:6px 8px 2px!important;box-shadow:0 10px 14px rgba(0,0,0,.55)}
+.interferencia i:nth-child(odd){background-position:20% 70%}.interferencia i:nth-child(3n){background-position:80% 20%;filter:brightness(.93)}
+.interferencia i:nth-child(4n){filter:brightness(1.06) saturate(.6)}
+.interferencia i.ro{background:#ff2e88 url(img/t-rosa.jpg) center/cover!important;color:#ff2e88!important;-webkit-text-stroke:0;color:#141414!important}
+.ticket{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:44px;padding:10px 22px;text-decoration:none;font-family:var(--mono);font-weight:700;font-size:clamp(13px,1.5vw,20px);letter-spacing:1px;text-transform:uppercase;color:#141414;background:#ece5d4 url(img/t-hueso.jpg) center/cover;transform:rotate(-1.5deg);filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
+.ticket svg{width:30px;height:30px}
+.ticket::before{left:-24px;top:-4px;transform:rotate(-30deg);width:60px;height:20px}
+footer{font-family:var(--mono)!important;font-weight:700;font-size:clamp(12px,1.4vw,20px)!important;letter-spacing:1px!important;text-transform:uppercase;color:#141414!important;padding:42px 32px 22px!important;background:#ece5d4 url(img/t-hueso.jpg) center/cover!important}
+
+@media(max-width:900px){
+  .collage{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .collage>*{margin:0!important}
+  .c-menos{font-size:clamp(30px,8vw,56px)}
+  .c-vola{flex-wrap:wrap;justify-content:center}
+  .manifiesto{margin-top:50px!important;width:100%}
+  .principios{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .n-scroll{order:2}.n-cultura{order:4}
+}
+@media(max-width:600px){
+  .muro{padding:90px 14px 0}
+  .decl{margin-bottom:70px}
+  .tirita::before,.nosomos p::before{width:56px;height:18px;left:-14px}
+  .tirita.grande::before,.nosomos p:nth-child(2)::before{left:auto;right:-14px}
+  .c-menos{font-size:9vw;padding:12px 18px}
+  .c-menos::before{right:-10px}
+  .x2{right:-.2em}
+  .c-vola .papel{font-size:13vw}
+  .c-duda{font-size:12.4vw;padding:10px 16px 6px}
+  .nota{font-size:13px}
+  .principios{gap:16px 12px}
+  .nosomos p{font-size:6.4vw;padding:6px 16px}
+  .interferencia i{font-size:8.4vw!important;padding:3px 4px 1px!important}
+  .interferencia .palabra{gap:2px;margin:0 6px}
+  .logo span{font-size:10.4vw!important;padding:3px 4px 1px}
+  .tv-wrap .cinta-adh{width:72px;height:22px}
+  .tv-wrap .cinta-adh.d{display:none}
+  .ticket{font-size:12px;padding:8px 14px}
+  footer{font-size:11px!important;padding:32px 14px 16px!important}
+}
+@media(prefers-reduced-motion:reduce){.x{clip-path:none!important}.nosomos s::after{transform:scaleX(1)!important}}
+.muro .r-amarillo{right:-100px;top:4%;width:min(280px,22vw);rotate:12deg}
+.muro .r-diario{left:-110px;top:34%;width:min(270px,22vw);rotate:-9deg}
+.muro .r-cruz{right:-40px;top:58%;width:min(190px,15vw);rotate:-6deg}
+.muro .r-collage{left:-90px;top:6%;width:min(250px,20vw);rotate:-11deg}
+.muro .r-cian{right:-70px;top:30%;width:min(220px,17vw);rotate:18deg}
+.muro .r-cinta{left:4%;bottom:12%;width:min(200px,16vw);rotate:24deg}
+@media(max-width:700px){.muro .recorte{width:30vw;opacity:.7}.muro .r-cruz,.muro .r-cinta{display:none}}
+.interferencia i:nth-child(n){background:#ece5d4 url(img/t-hueso.jpg) center/cover!important;color:#141414!important}
+.interferencia i:nth-child(odd){background-position:20% 70%!important}
+.interferencia i:nth-child(3n){background-position:80% 20%!important}
+.interferencia i.ro:nth-child(n){background:#ff2e88 url(img/t-rosa.jpg) center/cover!important}
+.gastado{padding-top:.16em;margin-top:-.16em}
+.c-duda,.c-permiso,.c-vola .papel{white-space:nowrap}
+.c-menos .a{min-width:2.75em}
+/* ===== Portada = la imagen de Nano Banana, con el reproductor en el vidrio ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.portada{display:block!important;min-height:100vh;min-height:100svh;padding:0!important;overflow:hidden}
+.escena{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh,177.78svh);aspect-ratio:2000/1125;transform:translate(-50%,-50%);animation:respira 22s ease-in-out infinite alternate}
+.escena-img{position:absolute;inset:0;width:100%;height:100%;display:block;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+@keyframes respira{to{scale:1.03}}
+.escena .screen{position:absolute!important;left:31.9%;top:35.4%;width:29.35%;height:39.3%;aspect-ratio:auto!important;border-radius:9%/12%!important;background:transparent!important;box-shadow:inset 0 0 30px rgba(0,0,0,.6)!important;overflow:hidden;z-index:2}
+@keyframes respira-v{to{transform:scale(1.025)}}
+.escena .screen video,.escena .screen iframe{inset:auto!important;left:0;top:50%;width:100%!important;height:auto!important;aspect-ratio:16/9;transform:translateY(-50%)}
+.escena .offline{background:transparent!important;animation:none!important}
+.escena .offline b{text-shadow:0 0 12px rgba(120,210,255,.8),3px 3px 0 #000}
+.destello{position:absolute;left:28%;top:30%;width:36%;height:50%;border-radius:50%;pointer-events:none;z-index:3;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(120,200,255,.22),transparent);animation:crt 5s steps(10) infinite}
+.zona-scroll{position:absolute;left:40%;top:91%;width:20%;height:8%;z-index:4;animation:baja 2.4s ease-in-out infinite}
+.portada .debajo{position:absolute;left:0;right:0;bottom:8px;margin:0}
+@media(max-aspect-ratio:1/1){
+  .portada{min-height:0!important;height:auto}
+  .escena{position:relative;top:0;transform:translateX(-50%);width:min(213vw,177.78svh)}
+}
+.escena .offline{display:none!important}
+.escena .screen{background:#000!important}
+.escena .screen iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;aspect-ratio:auto!important;border:0}
+</style>
+</head>
+<body>
+<div class="pared" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="antena" viewBox="0 0 220 120"><g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"><path d="M110 116 L34 4"/><path d="M110 116 L190 8"/><circle cx="34" cy="4" r="3.5" fill="currentColor"/><circle cx="190" cy="8" r="3.5" fill="currentColor"/></g><path d="M80 120 Q110 96 140 120 Z" fill="#2a1c11"/></symbol>
+  <symbol id="calavera" viewBox="0 0 48 48"><path d="M24 4C13 4 6 11 6 21c0 6 3 10 7 12v6h22v-6c4-2 7-6 7-12C42 11 35 4 24 4z" fill="#111"/><circle cx="17" cy="21" r="5" fill="#efebe2"/><circle cx="31" cy="21" r="5" fill="#efebe2"/><path d="M24 26l-3 5h6z" fill="#efebe2"/><path d="M17 39v5M22 39v5M27 39v5M32 39v5" stroke="#111" stroke-width="2"/><path d="M38 6l6 4-5 2 4 6" stroke="#E0242F" stroke-width="2.5" fill="none"/></symbol>
+</defs></svg>
+
+<!-- Primera pantalla: la tele -->
+<section class="portada">
+  <h1 class="sr">UNTOQUETV · Buenos Aires · MMXXVI · Frecuencia alterada</h1>
+  <div class="escena" id="tv" data-vel=".22">
+    <img class="escena-img" src="img/portada.jpg" alt="" width="2000" height="1125" fetchpriority="high">
+    <div class="screen" id="screen">
+      <video id="video" playsinline muted hidden></video>
+      <div class="offline" id="offline">
+        <b>Fuera del aire</b>
+        <div class="offline-text">la señal vuelve cuando vuelve</div>
+        <div class="horario-text" id="horario"></div>
+      </div>
+    </div>
+    <span class="destello" aria-hidden="true"></span>
+    <a class="zona-scroll" href="#concepto" aria-label="Scroll abajo"></a>
+  </div>
+  <div class="debajo">
+    <span id="estado">■ FUERA DEL AIRE</span>
+    <span class="ahora" id="ahora"></span>
+  </div>
+</section>
+
+<div class="tira"><span class="tira-inner">MENOS ALGORITMO · MÁS ACCIDENTE · MENOS SCROLL · MÁS FLASH · EL ERROR TAMBIÉN SALE AL AIRE · LA CULTURA NO NECESITA AUTORIZACIÓN · TRANSMISIÓN DESDE EL MARGEN ·&nbsp;</span></div>
+
+<section class="grilla" id="seccion-grilla" hidden>
+  <div class="grilla-header" id="grilla-header">GRILLA</div>
+  <div id="grilla"></div>
+</section>
+
+<section class="muro" id="concepto">
+  <div class="capas" aria-hidden="true"><i class="recorte lejos r-amarillo" data-vel="-.06"></i><i class="recorte lejos r-diario" data-vel="-.1"></i><i class="recorte lejos r-cruz" data-vel="-.05"></i></div>
+  <div class="decl">
+    <p class="tirita pega">No venimos a entretenerte.</p>
+    <p class="tirita grande pega">Venimos a desacomodarte.</p>
+  </div>
+
+  <div class="collage">
+    <p class="c-permiso papel amarillo pega"><span class="gastado">No pedimos permiso</span></p>
+    <div class="c-menos pega">
+      <span class="fondo rosa"></span><span class="fondo hueso"></span>
+      <span class="ln"><span class="a">Menos</span> <span class="b"><u>algoritmo,</u></span></span>
+      <span class="ln"><span class="a">Más</span> <span class="b">accidente</span></span>
+      <b class="x x1" aria-hidden="true">✕</b><b class="x x2" aria-hidden="true">✕</b>
+    </div>
+    <p class="nota n-scroll cinta pega">Menos scroll.<br>Más flash.</p>
+    <p class="c-vola pega"><span class="papel cian"><span class="gastado">Volá.</span></span><span class="papel rosa"><span class="gastado">Flasheá.</span></span></p>
+    <p class="nota n-cultura chinche pega">La cultura<br>no necesita<br>autorización.</p>
+    <p class="nota n-error chinche pega">El <em>error</em> también<br>sale al aire.</p>
+    <p class="c-duda papel hueso pega"><span class="gastado">Dudá de todo.</span></p>
+    <div class="nota n-perder cinta pega"><p>Perder el hilo.</p><p>Perder el tiempo.</p><p>Perder la forma.</p></div>
+
+    <div class="manifiesto">
+      <span class="etiq-man nota chinche pega">Manifiesto</span>
+      <div class="principios">
+        <div class="principio pega"><div class="principio-key">Sin guión</div><div class="principio-val">El accidente es el formato. El error es el mensaje.</div></div>
+        <div class="principio pega"><div class="principio-key">Sin nombre</div><div class="principio-val">La identidad más poderosa es la que no cierra.</div></div>
+        <div class="principio pega"><div class="principio-key">Sin horario</div><div class="principio-val">La grilla existe pero puede romperse en cualquier momento.</div></div>
+        <div class="principio pega"><div class="principio-key">Sin miedo</div><div class="principio-val">Nadie va a ver lo que hacemos. O todos. Da igual.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="muro cierre">
+  <div class="capas" aria-hidden="true"><i class="recorte lejos r-collage" data-vel="-.07"></i><i class="recorte lejos r-cian" data-vel="-.09"></i><i class="recorte lejos r-cinta" data-vel="-.12"></i></div>
+  <div class="nosomos">
+    <p class="pega"><s>No somos un producto.</s></p>
+    <p class="pega"><s>No somos una tendencia.</s></p>
+    <p class="pega"><s>No somos tu algoritmo.</s></p>
+  </div>
+  <h2 class="interferencia" aria-label="Somos interferencia.">
+    <span class="palabra" aria-hidden="true"><i>S</i><i>O</i><i class="ro">M</i><i>O</i><i>S</i></span>
+    <span class="palabra" aria-hidden="true"><i>I</i><i>N</i><i>T</i><i class="ro">E</i><i>R</i><i>F</i><i>E</i><i>R</i><i>E</i><i>N</i><i class="ro">C</i><i>I</i><i>A</i><i>.</i></span>
+  </h2>
+  <a class="ticket sube" href="#tv">Abrí la cabeza. No cambies de canal. <svg aria-hidden="true"><use href="#calavera"/></svg></a>
+</section>
+
+<footer>
+  <span>UNTOQUE TV · Transmisión desde el margen · Buenos Aires · MMXXVI</span>
+  <span>Señal pirata</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
+// ===== CONFIGURACIÓN =====
+// Mientras no exista el servidor propio, dejá SERVIDOR vacío: se usa el reproductor de Livepush de siempre.
+// Cuando el servidor esté andando, poné su dirección, por ejemplo "https://untoquetv.duckdns.org".
+const SERVIDOR = "";
+const LISTA_HLS = "/live/stream.m3u8";   // confirmar el nombre real en el panel de ffplayout
+const LIVEPUSH = "https://player.livepush.io/live/emQhomAoFLqQ6DMK";
+// =========================
+
+const $ = id => document.getElementById(id);
+const COLORES = ["#FF0080","#39FF14","#CC55FF","#E8FF00","#00FFEE","#FF6200","#FF2D55","#4D00FF"];
+let hls = null, enVivo = null;
+
+function marcar(vivo) {
+  if (vivo === enVivo) return;
+  enVivo = vivo;
+  $("estado").textContent = vivo ? "▶ SEÑAL EN VIVO" : "■ FUERA DEL AIRE";
+  $("estado").classList.toggle("vivo", vivo);
+  $("offline").style.display = vivo ? "none" : "flex";
+  $("video").hidden = !vivo;
+  if (vivo) arrancarVideo(); else pararVideo();
+}
+
+function arrancarVideo() {
+  const v = $("video"), src = SERVIDOR + LISTA_HLS;
+  if (window.Hls && Hls.isSupported()) {
+    hls = new Hls({ liveSyncDurationCount: 3 });
+    hls.loadSource(src);
+    hls.attachMedia(v);
+    hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) marcar(false); });
+  } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
+    v.src = src;   // Safari / iPhone
+  }
+  v.play().catch(() => {});
+}
+
+function pararVideo() {
+  if (hls) { hls.destroy(); hls = null; }
+  const v = $("video"); v.pause(); v.removeAttribute("src"); v.load();
+}
+
+async function revisarSenal() {
+  try {
+    const r = await fetch(SERVIDOR + LISTA_HLS, { cache: "no-store" });
+    marcar(r.ok);
+  } catch { marcar(false); }
+}
+
+const aMin = hhmm => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+function ahoraBA() {
+  const p = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  return Number(p.find(x => x.type === "hour").value) * 60 + Number(p.find(x => x.type === "minute").value);
+}
+
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+async function cargarGrilla() {
+  let g;
+  try { g = await (await fetch(SERVIDOR + "/grilla.json", { cache: "no-store" })).json(); }
+  catch { return; }   // sin grilla.json no se muestra la grilla
+  $("seccion-grilla").hidden = false;
+  $("grilla-header").textContent = `GRILLA · HOY · ${g.inicio} — ${g.fin}`;
+  $("horario").textContent = `HOY DE ${g.inicio} A ${g.fin}`;
+  const ini = aMin(g.inicio), rel = m => (m - ini + 1440) % 1440, a = rel(ahoraBA());
+  let actual = -1;
+  g.programas.forEach((p, i) => { if (rel(aMin(p.hora)) <= a) actual = i; });
+  if (a >= rel(aMin(g.fin))) actual = -1;
+  const cont = $("grilla"); cont.innerHTML = "";
+  g.programas.forEach((p, i) => {
+    const fila = el("div", "prog" + (i === actual ? " actual" : ""));
+    fila.append(el("div", "prog-time", p.hora));
+    const linea = el("div", "prog-line"); linea.style.background = COLORES[i % COLORES.length]; fila.append(linea);
+    const info = el("div");
+    info.append(el("div", "prog-title", p.titulo));
+    if (p.descripcion) info.append(el("div", "prog-desc", p.descripcion));
+    if (p.minutos) info.append(el("div", "prog-dur", `${p.minutos}MIN`));
+    fila.append(info); cont.append(fila);
+  });
+  $("ahora").textContent = actual >= 0 ? `AHORA ▸ ${g.programas[actual].titulo.toUpperCase()}` : "";
+}
+
+if (!SERVIDOR) {
+  // Modo actual: Livepush desde OBS. El reproductor queda siempre dentro de la tele.
+  const f = document.createElement("iframe");
+  f.src = LIVEPUSH; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
+  $("screen").append(f);
+  const ESTADO_LP = "https://state.livepush.io/v1/playback/" + LIVEPUSH.split("/").pop();
+  const revisarLP = async () => {
+    try {
+      const d = await (await fetch(ESTADO_LP, { cache: "no-store" })).json();
+      const vivo = !!(d.isLive || d.active || (typeof d.hls_url === "string" && d.hls_url.startsWith("http")));
+      $("estado").textContent = vivo ? "▶ SEÑAL EN VIVO" : "■ FUERA DEL AIRE";
+      $("estado").classList.toggle("vivo", vivo);
+    } catch {}
+  };
+  revisarLP(); setInterval(revisarLP, 30000);
+} else {
+  marcar(false);
+  revisarSenal(); cargarGrilla();
+  setInterval(revisarSenal, 30000);
+  setInterval(cargarGrilla, 60000);
+}
+</script>
+<script>document.querySelectorAll(".cinta-inner,.tira-inner").forEach(e => e.innerHTML += e.innerHTML);</script>
+<script>
+// Las piezas se pegan / suben cuando entran en pantalla
+(() => {
+  const piezas = document.querySelectorAll(".pega, .sube, .interferencia, .menosmas");
+  document.querySelectorAll(".interferencia i").forEach((l, n) => l.style.setProperty("--d", (n * 45) + "ms"));
+  document.querySelectorAll(".decl, .collage, .principios, .nosomos").forEach(g => g.querySelectorAll(".pega").forEach((p, n) => p.style.transitionDelay = (n * 140) + "ms"));
+  if (!("IntersectionObserver" in window)) { piezas.forEach(p => p.classList.add("visto")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } }), { threshold: .25 });
+  piezas.forEach(p => io.observe(p));
+  // Respaldo: al bajar, se muestra todo lo que ya está a la vista
+  const revisar = () => piezas.forEach(p => { if (!p.classList.contains("visto") && p.getBoundingClientRect().top < innerHeight * .9) p.classList.add("visto"); });
+  addEventListener("scroll", revisar, { passive: true }); addEventListener("load", revisar); setTimeout(revisar, 400);
+})();
+</script>
+<script>
+// Profundidad: la pared se oscurece al bajar y los recortes se mueven a distinta velocidad
+(() => {
+  const pared = document.querySelector(".pared"), rec = [...document.querySelectorAll("[data-vel]")];
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pend = false;
+  const pinta = () => { pend = false; const y = scrollY, h = innerHeight;
+    pared.style.setProperty("--velo", Math.min(.38, y / h * .38).toFixed(3));
+    if (!quieto) rec.forEach(r => { const top = r.closest("section").offsetTop; r.style.translate = "0 " + ((y - top) * r.dataset.vel).toFixed(1) + "px"; }); };
+  addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });
+  addEventListener("resize", pinta); pinta();
+})();
+</script>
+</body>
+</html>
